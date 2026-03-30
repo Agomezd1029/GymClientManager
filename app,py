@@ -1,0 +1,110 @@
+## 🐍 Code: `gym_client_manager.py`
+import json
+
+# -------------------------------
+# Helper functions
+# -------------------------------
+
+def load_clients():
+    try:
+        with open("clients.json", "r", encoding="utf-8") as file:
+            return json.load(file)
+    except FileNotFoundError:
+        return []
+
+def save_clients(clients):
+    with open("clients.json", "w", encoding="utf-8") as file:
+        json.dump(clients, file, indent=4, ensure_ascii=False)
+
+# -------------------------------
+# CRUD Functions
+# -------------------------------
+
+def create_client(clients):
+    client_id = input("Enter client ID: ")
+    name = input("Enter client name: ")
+    age = input("Enter client age: ")
+    plan = input("Enter plan type (monthly/quarterly/annual): ")
+    status = input("Enter status (active/inactive): ")
+
+    client = {
+        "id": client_id,
+        "name": name,
+        "age": age,
+        "plan": plan,
+        "status": status
+    }
+    clients.append(client)
+    print("✅ Client registered successfully.")
+
+def list_clients(clients):
+    print("\n📋 Client List:")
+    for client in clients:
+        print(client)
+
+def search_client(clients):
+    keyword = input("Enter client ID or name to search: ")
+    for client in clients:
+        if client["id"] == keyword or client["name"].lower() == keyword.lower():
+            print(f"📌 Client found: {client}")
+            return
+    print("⚠️ Client not found.")
+
+def update_client(clients):
+    client_id = input("Enter client ID to update: ")
+    for client in clients:
+        if client["id"] == client_id:
+            client["name"] = input("New name: ")
+            client["age"] = input("New age: ")
+            client["plan"] = input("New plan type: ")
+            client["status"] = input("New status: ")
+            print("✅ Client updated successfully.")
+            return
+    print("⚠️ Client not found.")
+
+def delete_client(clients):
+    client_id = input("Enter client ID to delete: ")
+    for client in clients:
+        if client["id"] == client_id:
+            clients.remove(client)
+            print("🗑️ Client deleted successfully.")
+            return
+    print("⚠️ Client not found.")
+
+# -------------------------------
+# Main Menu
+# -------------------------------
+
+def menu():
+    clients = load_clients()
+
+    while True:
+        print("\n--- Gym Client Manager ---")
+        print("1. Create client")
+        print("2. List clients")
+        print("3. Search client")
+        print("4. Update client")
+        print("5. Delete client")
+        print("6. Save and exit")
+
+        option = input("Choose an option: ")
+
+        if option == "1":
+            create_client(clients)
+        elif option == "2":
+            list_clients(clients)
+        elif option == "3":
+            search_client(clients)
+        elif option == "4":
+            update_client(clients)
+        elif option == "5":
+            delete_client(clients)
+        elif option == "6":
+            save_clients(clients)
+            print("💾 Data saved. Goodbye!")
+            break
+        else:
+            print("⚠️ Invalid option, try again.")
+
+if __name__ == "__main__":
+    menu()
